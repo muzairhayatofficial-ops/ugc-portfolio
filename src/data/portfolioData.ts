@@ -137,47 +137,43 @@ export const PROJECTS: Project[] = [
 
 export const SERVICES: Service[] = [
   {
-    id: "service-1",
-    title: "UGC Ad Pack (3–5 videos)",
+    id: "starter-ugc-pack",
+    title: "Starter UGC Pack",
+    popular: false,
+    timeline: "Fast Turnaround",
+    description: "Ideal for testing video content on your main product.",
+    tags: ["1 Video", "Main Product"],
+    deliverables: [
+      "1 UGC video for your main product.",
+      "Perfect to test my style and content.",
+      "Script, hook and edit included."
+    ]
+  },
+  {
+    id: "growth-ugc-pack",
+    title: "Growth UGC Pack",
     popular: true,
     badge: "Most Popular",
-    timeline: "Delivery in 3–5 days",
-    description: "Complete testing bundle with 3-5 distinct hooks and angles to discover your winning ad creative.",
-    tags: ["TikTok", "Reels", "Meta"],
+    timeline: "Fast Turnaround",
+    description: "Best for running multi-angle ad campaigns.",
+    tags: ["3 Videos", "Multi Angle"],
     deliverables: [
-      "3–5 Unique High-Hook Openers (0-3s)",
-      "Native-style AI Avatars & Natural Audio",
-      "Dynamic Captions & On-Screen Callouts",
-      "Formatted for TikTok, Reels & Meta (9:16)",
-      "1 Free Revision Round Included"
+      "3 UGC videos with different angles.",
+      "Best for TikTok, Reels and Meta ads.",
+      "Hook, script and edit for each video."
     ]
   },
   {
-    id: "service-2",
-    title: "Single Hero Ad (15–30s)",
-    timeline: "Delivery in 2–3 days",
-    description: "One high-production direct-response ad optimized to maximize CTR and conversions immediately.",
-    tags: ["Direct Response", "High CTR"],
+    id: "launch-ugc-pack",
+    title: "Launch UGC Pack",
+    popular: false,
+    timeline: "Fast Turnaround",
+    description: "Full UGC video suite for complete marketing campaigns.",
+    tags: ["5 Videos", "Full Campaign"],
     deliverables: [
-      "Custom Direct-Response Script & Strategy",
-      "Problem-Solution or Social Proof Angle",
-      "HD AI Video Generation & Sound Design",
-      "Ready to Launch on Meta / TikTok Ads",
-      "Fast 48-Hour Delivery"
-    ]
-  },
-  {
-    id: "service-3",
-    title: "AI Ad Creatives (scripts + static ads)",
-    timeline: "Delivery in 2 days",
-    description: "Multi-angle static image creatives paired with ready-to-record conversion scripts for scaling.",
-    tags: ["Static Ads", "Canva / Figma"],
-    deliverables: [
-      "5 High-Click Static Graphic Creatives",
-      "3 Winning Direct-Response Scripts",
-      "Hook, Problem, Solution & CTA Breakdown",
-      "Canva/Figma Editable Source Files",
-      "Ideal for Testing Angles Rapidly"
+      "5 UGC videos for full campaigns.",
+      "Mix of product demo and review style.",
+      "Ready for organic posts and paid ads."
     ]
   }
 ];
