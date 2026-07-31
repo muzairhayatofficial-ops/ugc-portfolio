@@ -4,9 +4,9 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Play, Sparkles, Film, ExternalLink } from "lucide-react";
+import { Play, Sparkles, Film } from "lucide-react";
 
-// Dynamically import VideoModal so modal code is split from initial bundle
+// Dynamically import VideoModal so modal & video player code is split from initial bundle
 const VideoModal = dynamic(() => import("./VideoModal"), { ssr: false });
 
 export interface Project {
@@ -126,18 +126,12 @@ export default function Portfolio() {
                 <Image
                   src={`/assets/${project.folder}/thumb.jpg`}
                   alt={`${project.title} - AI UGC Video Ad Thumbnail`}
-                  fill
+                  width={400}
+                  height={500}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   loading="lazy"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    if (target.src.endsWith("thumb.jpg")) {
-                      target.src = `/assets/${project.folder}/thumb.png`;
-                    } else if (target.src.endsWith("thumb.png")) {
-                      target.src = `/assets/${project.folder}/thumb.webp`;
-                    }
-                  }}
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                  quality={80}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
 
                 {/* Gradient Overlay */}
@@ -174,7 +168,7 @@ export default function Portfolio() {
                 </div>
               </div>
 
-              {/* Card Body & Pill Action Button */}
+              {/* Card Body & Action Buttons */}
               <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
                 <p className="text-slate-600 text-sm leading-relaxed">
                   {project.description}
@@ -189,23 +183,21 @@ export default function Portfolio() {
                     <span>Preview Ad</span>
                   </button>
 
-                  <a
-                    href={`/assets/${project.folder}/video.mp4`}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    onClick={() => setSelectedProject(project)}
                     className="px-4 py-2 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs shadow-md transition-all duration-200 flex items-center gap-1.5 hover:scale-105"
-                    aria-label={`Watch ${project.title} video in new tab`}
+                    aria-label={`Watch ${project.title} video`}
                   >
                     <span>Watch</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                    <Play className="w-3.5 h-3.5 fill-white" />
+                  </button>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Dynamically Loaded Video Player Modal */}
+        {/* Dynamically Loaded Video Player Modal (Only loads video data on user click) */}
         {selectedProject && (
           <VideoModal
             project={{
