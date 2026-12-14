@@ -63,5 +63,4 @@ EMAIL_TO=m.uzairhayatofficial@gmail.com
 - **Role**: AI-Powered UGC Ad Creator for E-Commerce Brands
 - **Location**: Rawalpindi, Pakistan
 - **Email**: [m.uzairhayatofficial@gmail.com](mailto:m.uzairhayatofficial@gmail.com)
-- **Instagram**: [@ch_uzair_hayat](https://instagram.com/ch_uzair_hayat)
-- **WhatsApp**: +92 300 1234567
+- **WhatsApp**: +92 3712495921
