@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Social Links & Back to top */}
           <div className="flex items-center gap-3">
             <a
-              href={`https://wa.me/923001234567`}
+              href={`https://wa.me/${USER_PROFILE.whatsappRaw}`}
               target="_blank"
               rel="noreferrer"
               className="p-2.5 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"

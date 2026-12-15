@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, Package, ArrowRight, Sparkles, Video, TrendingUp, Rocket } from "lucide-react";
 import { SERVICES } from "@/data/portfolioData";
 
@@ -34,7 +34,7 @@ export default function Services() {
             const isPopular = service.popular;
 
             return (
-              <motion.div
+              <m.div
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -102,7 +102,7 @@ export default function Services() {
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

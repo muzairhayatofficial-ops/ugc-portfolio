@@ -3,11 +3,12 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Play, Sparkles, Film } from "lucide-react";
 
-// Dynamically import VideoModal so modal & video player code is split from initial bundle
-const VideoModal = dynamic(() => import("./VideoModal"), { ssr: false });
+// Dynamically import VideoModal and warm it up on card hover/touch
+const preloadVideoModal = () => import("./VideoModal");
+const VideoModal = dynamic(preloadVideoModal, { ssr: false });
 
 export interface Project {
   id: number;
@@ -109,12 +110,14 @@ export default function Portfolio() {
         {/* Work Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, idx) => (
-            <motion.div
+            <m.div
               key={project.id}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.06, 0.24) }}
+              onMouseEnter={preloadVideoModal}
+              onTouchStart={preloadVideoModal}
               className="glass-card rounded-3xl overflow-hidden flex flex-col group border border-slate-200 hover:shadow-xl transition-all duration-300"
             >
               {/* Card Image Container */}
@@ -128,7 +131,7 @@ export default function Portfolio() {
                   alt={`${project.title} - AI UGC Video Ad Thumbnail`}
                   width={400}
                   height={500}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 390px"
                   loading="lazy"
                   quality={80}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
@@ -193,7 +196,7 @@ export default function Portfolio() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

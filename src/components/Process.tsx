@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FileText, Wand2, Video, CheckCircle2, ListOrdered } from "lucide-react";
 
 export default function Process() {
@@ -56,12 +56,12 @@ export default function Process() {
           {steps.map((step, idx) => {
             const IconComp = step.icon;
             return (
-              <motion.div
+              <m.div
                 key={step.number}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
                 className="glass-card rounded-3xl p-6 relative flex flex-col justify-between group hover:-translate-y-1"
               >
                 <div>
@@ -86,7 +86,7 @@ export default function Process() {
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-brand-600">
                   <span>Step {step.number} of 04</span>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

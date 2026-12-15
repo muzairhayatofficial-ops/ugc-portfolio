@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Mail, Instagram, MessageCircle, Send, Sparkles } from "lucide-react";
 import { USER_PROFILE } from "@/data/portfolioData";
 
@@ -12,11 +12,11 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left Column: Direct Contact Info */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-5 space-y-8"
           >
             <div className="space-y-4">
@@ -86,14 +86,14 @@ export default function Contact() {
               </a>
 
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right Column: Formspree Contact Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-7"
           >
             <div className="glass-card rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg relative overflow-hidden">
@@ -178,7 +178,7 @@ export default function Contact() {
               </form>
 
             </div>
-          </motion.div>
+          </m.div>
 
         </div>
       </div>

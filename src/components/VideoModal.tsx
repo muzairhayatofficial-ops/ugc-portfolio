@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { m, AnimatePresence } from "framer-motion";
+import { X, Sparkles, Loader2 } from "lucide-react";
 
 interface VideoModalProps {
   project: {
@@ -23,8 +23,10 @@ interface VideoModalProps {
 
 export default function VideoModal({ project, onClose }: VideoModalProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isBuffering, setIsBuffering] = useState(true);
 
   useEffect(() => {
+    setIsBuffering(true);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -41,25 +43,29 @@ export default function VideoModal({ project, onClose }: VideoModalProps) {
   if (!project) return null;
 
   const finalVideoUrl = project.videoUrl || `/assets/${project.folder}/video.mp4`;
+  const posterUrl =
+    project.thumbnailUrl ||
+    (project.folder ? `/assets/${project.folder}/thumb.jpg` : undefined);
 
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
         {/* Backdrop Overlay */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
           className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
         />
 
         {/* Modal Window */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        <m.div
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: "spring", duration: 0.5, bounce: 0.1 }}
+          exit={{ opacity: 0, scale: 0.96, y: 12 }}
+          transition={{ duration: 0.22, ease: "easeOut" }}
           className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl z-10 my-auto"
         >
           {/* Header */}
@@ -82,13 +88,32 @@ export default function VideoModal({ project, onClose }: VideoModalProps) {
           </div>
 
           {/* Video Container (Vertical aspect for 9:16 UGC formats) */}
-          <div className="relative bg-black flex items-center justify-center max-h-[65vh] overflow-hidden">
+          <div className="relative bg-black flex items-center justify-center max-h-[65vh] min-h-[320px] overflow-hidden">
+            {isBuffering && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/40 pointer-events-none"
+              >
+                <div className="w-12 h-12 rounded-full bg-slate-900/80 border border-slate-700/70 flex items-center justify-center text-white shadow-lg">
+                  <Loader2 className="w-5 h-5 animate-spin text-brand-400" />
+                </div>
+              </div>
+            )}
+
             <video
               ref={videoRef}
+              key={finalVideoUrl}
               src={finalVideoUrl}
+              poster={posterUrl}
               controls
               autoPlay
               playsInline
+              preload="auto"
+              onLoadedData={() => setIsBuffering(false)}
+              onCanPlay={() => setIsBuffering(false)}
+              onPlaying={() => setIsBuffering(false)}
+              onWaiting={() => setIsBuffering(true)}
+              onError={() => setIsBuffering(false)}
               className="w-full max-h-[65vh] object-contain"
             />
           </div>
@@ -106,7 +131,7 @@ export default function VideoModal({ project, onClose }: VideoModalProps) {
             </div>
             <p className="text-slate-300 text-sm">{project.description}</p>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>
   );

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { User, Zap, Smartphone, Clock, Sparkles } from "lucide-react";
+import { m } from "framer-motion";
+import { User, Zap, Smartphone, Clock } from "lucide-react";
 import { USER_PROFILE } from "@/data/portfolioData";
 
 export default function About() {
@@ -17,11 +17,11 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Narrative */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-6 space-y-6"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider">
@@ -36,14 +36,14 @@ export default function About() {
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
               I am {USER_PROFILE.name}, an AI UGC Ad Creator based in {USER_PROFILE.city}, {USER_PROFILE.country}. By combining modern AI video synthesis tools with proven direct-response marketing principles, I craft authentic, high-converting short-form video ads. I specialize in working with Pakistani (Shopify, Daraz, Instagram) and international e-commerce brands looking to scale their ad campaigns cost-effectively on TikTok, Instagram Reels, and Meta.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* 3 Pill-Shaped Badges/Chips */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-6 space-y-4"
           >
             <div className="space-y-3">
@@ -64,7 +64,7 @@ export default function About() {
                 );
               })}
             </div>
-          </motion.div>
+          </m.div>
 
         </div>
       </div>

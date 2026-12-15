@@ -1,15 +1,18 @@
 "use client";
 
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { PROJECTS, type Project } from "@/data/portfolioData";
+
+const preloadVideoModal = () => import("./VideoModal");
+const VideoModal = dynamic(preloadVideoModal, { ssr: false });
 
 export default function Hero() {
-  const heroThumbnails = [
-    { folder: "project1", title: "Project 1" },
-    { folder: "project2", title: "Project 2" },
-    { folder: "project3", title: "Project 3" },
-  ];
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const heroThumbnails = PROJECTS.slice(0, 3);
 
   return (
     <section id="hero" className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-slate-50">
@@ -23,41 +26,31 @@ export default function Hero() {
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
             
             {/* Pill Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
+            <m.div
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.3 }}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200/60 text-brand-700 text-xs font-semibold tracking-wide shadow-sm"
             >
               <Sparkles className="w-3.5 h-3.5 text-brand-600 animate-pulse" />
               <span>AI-Powered UGC Ads for E-Commerce</span>
-            </motion.div>
+            </m.div>
 
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.08 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]"
-            >
+            {/* Headline (visible immediately for fast LCP) */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
               AI-Powered UGC Ads That Feel Real. Convert Better.
-            </motion.h1>
+            </h1>
 
             {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 }}
-              className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0"
-            >
+            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
               I help Shopify, Daraz, and Instagram brands sell more with short, native-style UGC ads for TikTok, Reels, and Meta.
-            </motion.p>
+            </p>
 
             {/* Pill CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
+            <m.div
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.22 }}
+              transition={{ duration: 0.3, delay: 0.08 }}
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
             >
               <a
@@ -74,24 +67,25 @@ export default function Hero() {
               >
                 <span>Contact Me</span>
               </a>
-            </motion.div>
+            </m.div>
           </div>
 
-          {/* Right Column: Clean Preview Cards */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-5"
-          >
+          {/* Right Column: Clean Preview Cards (visible immediately for fast LCP) */}
+          <div className="lg:col-span-5">
             <div className="relative p-3.5 rounded-3xl bg-white/80 border border-slate-200 shadow-xl backdrop-blur-sm">
               <div className="grid grid-cols-3 gap-3">
-                {heroThumbnails.map((item, idx) => (
+                {heroThumbnails.map((item) => (
                   <a
                     key={item.folder}
                     href={`/assets/${item.folder}/video.mp4`}
                     target="_blank"
                     rel="noreferrer"
+                    onMouseEnter={preloadVideoModal}
+                    onTouchStart={preloadVideoModal}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setSelectedProject(item);
+                    }}
                     className="relative aspect-[9/14] rounded-2xl overflow-hidden bg-slate-900 group cursor-pointer border border-slate-200/80 shadow-sm"
                     aria-label={`Watch ${item.title} video`}
                   >
@@ -99,12 +93,9 @@ export default function Hero() {
                       src={`/assets/${item.folder}/thumb.jpg`}
                       alt={`${item.title} preview`}
                       fill
-                      priority={idx === 0}
-                      sizes="(max-width: 768px) 33vw, 20vw"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        if (target.src.endsWith("thumb.jpg")) target.src = `/assets/${item.folder}/thumb.png`;
-                      }}
+                      priority
+                      sizes="(max-width: 768px) 30vw, 150px"
+                      quality={80}
                       className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
                     <div className="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
@@ -121,10 +112,17 @@ export default function Hero() {
                 <span className="text-brand-600 font-bold">HD AI UGC</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>
+
+      {selectedProject && (
+        <VideoModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }
